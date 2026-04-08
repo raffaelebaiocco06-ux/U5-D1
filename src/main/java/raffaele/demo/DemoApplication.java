@@ -13,10 +13,10 @@ public class DemoApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(DemoApplication.class, args);
 
-		AnnotationConfigApplicationContext ctx= new AnnotationConfigApplicationContext(DemoApplication.class);
+		/*AnnotationConfigApplicationContext ctx= new AnnotationConfigApplicationContext(DemoApplication.class);
 
 		Menu menufromCtx =ctx.getBean(Menu.class);
-		System.out.print(menufromCtx);
+		System.out.print(menufromCtx);*/
 
 
 
