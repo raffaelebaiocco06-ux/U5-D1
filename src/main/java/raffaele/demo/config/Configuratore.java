@@ -29,6 +29,10 @@ public class Configuratore {
     public Pizza funghi(Pizza margherita) {
         return new Pizza("Funghi", margherita.getCalorie() + Topping.FUNGHI.getCalorie(), margherita.getPrezzo() + Topping.FUNGHI.getPrezzo(), List.of(Topping.FUNGHI));
     }
+    @Bean
+    public Pizza formaggi(Pizza margherita){
+        return new Pizza("4-formaggi",margherita.getCalorie() + Topping.FORMAGGI.getCalorie(), margherita.getPrezzo() + Topping.FORMAGGI.getPrezzo(), List.of(Topping.FORMAGGI));
+    }
 
     @Bean
     public Bevanda acqua() {
@@ -39,15 +43,17 @@ public class Configuratore {
     public Bevanda limonata() {
         return new Bevanda("Limonata", 120, 2.50);
     }
+    @Bean
+    public Bevanda birra(){ return new Bevanda("birra",200,3.50);}
 
     @Bean
     public Bevanda vino() {
         return new Bevanda("Vino", 150, 4.00);
     }
     @Bean
-    public Menu menu(Pizza margherita, Pizza prosciutto, Pizza ananas, Pizza salame, Pizza funghi, Bevanda acqua, Bevanda limonata, Bevanda vino) {
+    public Menu menu(Pizza margherita, Pizza prosciutto, Pizza ananas, Pizza salame, Pizza funghi,Pizza formaggi ,Bevanda acqua, Bevanda limonata, Bevanda vino,Bevanda birra) {
 
-        return new Menu(List.of(margherita, prosciutto, ananas, salame, funghi), List.of(acqua, limonata, vino));
+        return new Menu(List.of(margherita, prosciutto, ananas, salame, funghi,formaggi), List.of(acqua, limonata, vino,birra));
     }
 
 }

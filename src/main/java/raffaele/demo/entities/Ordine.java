@@ -26,4 +26,10 @@ public class Ordine {
 
   return totale + totcoperti;
  }
+ public double getTotaledelcoperto() {
+
+  double totcoperti = coperti * costocoperto;
+
+  return totcoperti;
+ }
 }

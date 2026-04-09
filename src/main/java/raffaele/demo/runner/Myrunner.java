@@ -18,17 +18,19 @@ public class Myrunner implements CommandLineRunner {
 
     private final Menu menu;
     private final Pizza margherita;
-    private final Pizza prosciutto;
+    private final Pizza salame;
     private final Bevanda acqua;
     private final Bevanda vino;
 
     @Value("${costo.coperto}")
     private double costoCoperto;
+    @Value("${pizzeria.nome}")
+     private String nomepizzeria;
 
-    public Myrunner(Menu menu, @Qualifier("margherita") Pizza margherita, @Qualifier("prosciutto") Pizza prosciutto, @Qualifier("acqua") Bevanda acqua, @Qualifier("vino") Bevanda vino) {
+    public Myrunner(Menu menu, @Qualifier("margherita") Pizza margherita, @Qualifier("salame") Pizza salame, @Qualifier("acqua") Bevanda acqua, @Qualifier("vino") Bevanda vino) {
         this.menu = menu;
         this.margherita = margherita;
-        this.prosciutto = prosciutto;
+       this.salame=salame;
         this.acqua = acqua;
         this.vino = vino;
     }
@@ -45,15 +47,16 @@ public class Myrunner implements CommandLineRunner {
 
         Tavolo tavolo1 = new Tavolo(1, 4, StatoTAv.OCCUPATO);
 
-        Ordine ordine = new Ordine(1, StatoOrd.IN_CORSO, 2, tavolo1, List.of(margherita, prosciutto, acqua, vino), LocalDateTime.now(), costoCoperto);
-
-        logger.info(" ORDINE ");
+       // Ordine ordine = new Ordine(1, StatoOrd.IN_CORSO, 2, tavolo1, List.of(margherita, salame, acqua, vino), LocalDateTime.now(), costoCoperto);
+        Ordine ordine = new Ordine( 2,StatoOrd.IN_CORSO,4,tavolo1,List.of(margherita, salame, salame ,acqua, vino), LocalDateTime.now(), costoCoperto);
+        logger.info(" ORDINE "+ nomepizzeria);
         logger.info("Numero ordine: {}", ordine.getNumeroordine());
         logger.info("Stato ordine: {}", ordine.getStato());
         logger.info("Tavolo: {}", ordine.getTavolo());
         logger.info("Coperti: {}", ordine.getCoperti());
         logger.info("Ora acquisizione: {}", ordine.getOradiacquisizione());
         logger.info("Elementi ordinati: {}", ordine.getListaordine());
+        logger.info("Totale coperto: {}", ordine.getTotaledelcoperto());
         logger.info("Totale ordine: {}", ordine.getTotale());
     }
 }
